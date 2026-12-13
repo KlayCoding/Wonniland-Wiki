@@ -21345,7 +21345,7 @@
     },
     {
       "id": 345,
-      "name": "Magic Leaf",
+      "name": "Magical Leaf",
       "description": "Attacks with a strange leaf that cannot be evaded.",
       "effect": "Hit",
       "power": 60,
