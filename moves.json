@@ -21357,7 +21357,6 @@
       "priority": 0,
       "category": "Special",
       "z_move_effect": false,
-      "cant_use_twice": false,
       "assist_banned": false,
       "copycat_banned": false,
       "damped_banned": false,
