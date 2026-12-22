@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wonniland Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1a1a2e;--card:#16213e;--yellow:#FFD700;--white:#f0f0f0;--gray:#8892a4;--green:#4CAF50;--border:#0f3460;--purple:#7B1FA2;--pl:#CE93D8;--blue:#64b5f6;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{background:var(--dark);color:var(--white);font-family:'Inter',sans-serif;line-height:1.7;font-size:15px;}
+a{color:var(--blue);text-decoration:none;} a:hover{text-decoration:underline;}
+
+/* ── top bar ── */
+#topbar{position:sticky;top:0;z-index:50;background:rgba(26,26,46,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:10px 18px;}
+#topbar h1{font-family:'Press Start 2P',monospace;font-size:12px;color:var(--yellow);text-shadow:2px 2px 0 var(--purple);letter-spacing:1px;white-space:nowrap;}
+#topbar .sp{flex:1;}
+#topbar a.back{font-size:12px;color:var(--gray);}
+#menu-btn{display:none;background:transparent;border:1px solid var(--border);color:var(--white);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:14px;}
+
+/* ── layout ── */
+#layout{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;gap:28px;max-width:1500px;margin:0 auto;padding:24px 18px 80px;}
+#nav{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;}
+#nav .nav-title{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gray);letter-spacing:1px;padding:4px 8px 10px;}
+#nav a.ch{display:block;padding:8px 10px;border-radius:8px;color:var(--white);font-size:13px;line-height:1.35;}
+#nav a.ch small{display:block;color:var(--gray);font-size:11px;}
+#nav a.ch:hover{background:rgba(255,255,255,.05);text-decoration:none;}
+#nav a.ch.active{background:rgba(206,147,216,.14);border-left:3px solid var(--pl);padding-left:7px;}
+#toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow-y:auto;font-size:12px;}
+#toc .toc-title{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gray);letter-spacing:1px;margin-bottom:10px;}
+#toc a{display:block;color:var(--gray);padding:3px 0 3px 10px;border-left:2px solid var(--border);line-height:1.4;}
+#toc a.h3{padding-left:22px;font-size:11px;}
+#toc a:hover,#toc a.on{color:var(--white);border-left-color:var(--pl);text-decoration:none;}
+
+/* ── article ── */
+#article{min-width:0;}
+#article h1{font-family:'Press Start 2P',monospace;font-size:clamp(14px,2.2vw,20px);color:var(--yellow);text-shadow:3px 3px 0 var(--purple);line-height:1.6;margin-bottom:8px;}
+#article .lead{color:var(--gray);margin-bottom:22px;}
+#article h2{font-size:21px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--border);color:var(--white);}
+#article h3{font-size:16px;margin:24px 0 8px;color:var(--pl);}
+#article h4{font-size:14px;margin:18px 0 6px;color:var(--yellow);}
+#article p{margin:10px 0;}
+#article ul,#article ol{margin:10px 0 10px 24px;} #article li{margin:3px 0;}
+#article hr{border:none;border-top:1px solid var(--border);margin:26px 0;}
+#article code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;font-size:13px;}
+#article img.wt-img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);display:block;margin:14px auto;}
+#article figure{margin:14px 0;text-align:center;} #article figcaption{font-size:12px;color:var(--gray);margin-top:4px;}
+.callout{border-left:4px solid var(--blue);background:rgba(100,181,246,.08);border-radius:0 8px 8px 0;padding:10px 14px;margin:14px 0;}
+.callout b.ct{display:block;font-size:12px;letter-spacing:.5px;margin-bottom:2px;}
+.callout.tip{border-color:var(--green);background:rgba(76,175,80,.08);} .callout.tip b.ct{color:var(--green);}
+.callout.warn{border-color:#ff9800;background:rgba(255,152,0,.09);} .callout.warn b.ct{color:#ff9800;}
+.callout.info b.ct{color:var(--blue);}
+details.spoiler{border:1px dashed var(--border);border-radius:8px;margin:14px 0;background:rgba(255,255,255,.02);}
+details.spoiler summary{cursor:pointer;padding:9px 14px;color:var(--pl);font-weight:600;}
+details.spoiler .in{padding:0 14px 8px;}
+table.md{border-collapse:collapse;margin:14px 0;width:100%;font-size:13px;}
+table.md th,table.md td{border:1px solid var(--border);padding:7px 10px;text-align:left;} table.md th{background:var(--card);}
+
+/* ── generated data blocks ── */
+.dblock{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:18px 0;overflow:hidden;}
+.dblock>.dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.03);}
+.dblock>.dh .t{font-weight:700;} .dblock>.dh .m{font-size:11px;color:var(--gray);}
+.dblock .badge{font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(206,147,216,.16);color:var(--pl);}
+.dblock .sec{padding:10px 14px 14px;} .dblock .sec+.sec{border-top:1px solid var(--border);}
+.dblock .sec h5{font-size:12px;color:var(--yellow);margin-bottom:8px;letter-spacing:.4px;}
+.dblock .empty,.dblock .err{padding:14px;color:var(--gray);font-size:13px;} .dblock .err{color:#e57373;}
+table.enc{width:100%;border-collapse:collapse;font-size:13px;}
+table.enc th{font-size:11px;color:var(--gray);font-weight:600;text-align:center;padding:5px 8px;border-bottom:1px solid var(--border);}
+table.enc th:first-child,table.enc td:first-child{text-align:left;}
+table.enc td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.05);text-align:center;vertical-align:middle;}
+table.enc tr:last-child td{border-bottom:none;}
+table.enc .mon{display:flex;align-items:center;gap:8px;min-width:170px;}
+table.enc .mon img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated;flex-shrink:0;}
+.rate{display:inline-block;min-width:44px;padding:2px 6px;border-radius:6px;font-weight:600;font-size:12px;}
+.rate.none{color:var(--gray);font-weight:400;}
+.tb{display:inline-block;font-size:9px;font-weight:700;color:#fff;padding:1px 7px;border-radius:9px;margin-right:3px;text-shadow:0 1px 1px rgba(0,0,0,.4);letter-spacing:.3px;}
+.mname{font-weight:600;} .mname small{display:block;font-weight:400;color:var(--gray);font-size:11px;}
+.trn{padding:12px 14px;} .trn+.trn{border-top:1px solid var(--border);}
+.trn .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.trn .th b{font-size:15px;} .trn .th .cls{color:var(--pl);font-size:12px;} .trn .th .fmt{font-size:11px;color:var(--gray);}
+.trn .fl{font-size:11px;font-weight:700;color:var(--yellow);letter-spacing:.4px;margin:10px 0 6px;} .trn .fl:first-of-type{margin-top:0;}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.tm{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:6px 8px;display:flex;gap:8px;align-items:center;}
+.tm img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;flex-shrink:0;}
+.tm .nm{font-weight:600;font-size:12px;line-height:1.25;} .tm .lv{font-size:11px;color:var(--yellow);}
+.tm .it{font-size:10px;color:var(--gray);} .tm .ty{margin-top:2px;}
+
+/* ── pager ── */
+#pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:18px;border-top:1px solid var(--border);}
+#pager a{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--white);} #pager a:hover{border-color:var(--pl);text-decoration:none;}
+#pager a small{display:block;color:var(--gray);font-size:11px;} #pager a.next{text-align:right;}
+#loading{color:var(--gray);padding:40px 0;text-align:center;}
+
+@media(max-width:1180px){#layout{grid-template-columns:240px minmax(0,1fr);} #toc{display:none;}}
+@media(max-width:820px){
+  #layout{grid-template-columns:1fr;padding-top:14px;}
+  #menu-btn{display:inline-block;}
+  #nav{display:none;position:fixed;top:54px;left:10px;right:10px;z-index:60;max-height:70vh;box-shadow:0 12px 40px rgba(0,0,0,.6);} #nav.open{display:block;}
+  #topbar h1{font-size:10px;}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <button id="menu-btn" aria-label="Kapitel">☰</button>
+  <h1>WONNILAND WALKTHROUGH</h1>
+  <span class="sp"></span>
+  <a class="back" href="index.html">← Wiki</a>
+</div>
+<div id="layout">
+  <nav id="nav"><div class="nav-title">KAPITEL</div><div id="nav-list"></div></nav>
+  <main id="article"><div id="loading">Lade Walkthrough…</div></main>
+  <aside id="toc"></aside>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   Wonniland Walkthrough – prototype
+   • chapters live in walkthrough/*.md, listed in walkthrough/chapters.json
+   • data blocks:  {{encounters: MAP_ROUTE102}}   {{trainers: MAP_ROUTE102}}
+   • Em-over-FRLG rule: asking for an FRLG map that has an Em twin shows the Em map
+   ═══════════════════════════════════════════════════════════════════ */
+const PKM_BASE1='https://raw.githubusercontent.com/KlayCoding/Wonniland/main/pkm-sprites/';
+const PKM_BASE2='https://raw.githubusercontent.com/KlayCoding/Wonniland/main/pkm-sprites2/';
+const SHOWDOWN='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/';
+const TYPE_COLORS={Normal:'#9099a1',Fire:'#e8622a',Water:'#4f90d3',Electric:'#f0c600',Grass:'#4caf50',Ice:'#5fd8d8',Fighting:'#d1425a',Poison:'#a040a0',Ground:'#d68b23',Flying:'#7d8bca',Psychic:'#db3c6c',Bug:'#8da12e',Rock:'#b29a3c',Ghost:'#5d5e9d',Dragon:'#5b61cf',Dark:'#5c4c3e',Steel:'#8e9bb3',Fairy:'#d980a0'};
+
+const ALL_MON=[]; let SPECIES_INDEX=null;
+let ENC=[], FIELDS={}, TRAINERS=[];
+const ENC_BY_MAP=new Map();      // map key -> [entries]
+const EM_TWIN=new Map();         // FRLG map key -> Em map key
+let DATA_READY=null;
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normKey=k=>String(k||'').replace(/^MAP_/,'').replace(/_/g,'').toUpperCase();
+
+/* ── species resolver: copied 1:1 from the Wiki (hand-tuned overrides) ── */
+function buildSpeciesIndex(){
+  const idx={};
+  const norm=s=>s.toLowerCase().replace(/[''\.♀♂:]/g,'').replace(/\s+/g,'_').replace(/-/g,'_').replace(/[()]/g,'');
+  ALL_MON.forEach(m=>{
+    idx[norm(m.name)]=m;
+    const base=m.name.replace(/\s*\([^)]*\)/g,'').replace(/^(Mega|GMax|Galarian|Hisuian|Alolan|Paldean)-/i,'').trim();
+    if(!idx[norm(base)]) idx[norm(base)]=m;
+  });
+  const OVERRIDES={
+    'SPECIES_NIDORAN_F':'Nidoran♀','SPECIES_NIDORAN_M':'Nidoran♂',
+    'SPECIES_FARFETCHD':'Farfetch\'d','SPECIES_FARFETCHD_GALAR':'Galarian-Farfetch\'d',
+    'SPECIES_MIME_JR':'Mime Jr.','SPECIES_JANGMO_O':'Jangmo-o',
+    'SPECIES_TYPE_NULL':'Type: Null','SPECIES_MR_MIME':'Mr. Mime',
+    'SPECIES_MR_RIME':'Mr. Rime','SPECIES_MR_MIME_GALAR':'Mr. Mime (Galarian)',
+    'SPECIES_FLABEBE':'Flabébé','SPECIES_FLABEBE_BLUE':'Flabébé',
+    'SPECIES_FLABEBE_RED':'Flabébé','SPECIES_FLABEBE_YELLOW':'Flabébé',
+    'SPECIES_FLABEBE_WHITE':'Flabébé','SPECIES_FLABEBE_ORANGE':'Flabébé',
+    'SPECIES_BASCULIN_RED_STRIPED':'Basculin (Red)','SPECIES_BASCULIN_BLUE_STRIPED':'Basculin (Blue)',
+    'SPECIES_SHELLOS_WEST':'Shellos (West Sea)','SPECIES_SHELLOS_EAST':'Shellos (East Sea)',
+    'SPECIES_GASTRODON_WEST':'Gastrodon (West Sea)','SPECIES_GASTRODON_EAST':'Gastrodon (East Sea)',
+    'SPECIES_GRENINJA':'Greninja (Normal)','SPECIES_GRENINJA_ASH':'Greninja (Ash)',
+    'SPECIES_KELDEO':'Keldeo (Ordianry)','SPECIES_KELDEO_RESOLUTE':'Keldeo (Resolute)',
+    'SPECIES_SHAYMIN':'Shaymin (Land)','SPECIES_SHAYMIN_SKY':'Shaymin (Sky)',
+    'SPECIES_SILVALLY':'Silvally (Normal)',
+    'SPECIES_MORPEKO_FULL_BELLY':'Morpeko (Full Belly)','SPECIES_MORPEKO_HANGRY':'Morpeko (Hangry)',
+    'SPECIES_WISHIWASHI_SOLO':'Wishiwashi (Solo)','SPECIES_WISHIWASHI_SCHOOL':'Wishiwashi (School)',
+    'SPECIES_OGERPON_TEAL':'Ogerpon (Teal)',
+  };
+  const FAMILY_FALLBACKS={
+    'ALCREMIE':'Alcremie','UNOWN':'Unown (A)','SCATTERBUG':'Scatterbug (Icy Snow)',
+    'PIKACHU_COSPLAY':'Pikachu','PIKACHU_HOENN':'Pikachu','PIKACHU_KALOS':'Pikachu',
+    'PIKACHU_SINNOH':'Pikachu','PIKACHU_UNOVA':'Pikachu','PIKACHU_WORLD':'Pikachu',
+    'PIKACHU_PARTNER':'Pikachu','PICHU_SPIKY_EARED':'Pichu',
+    'BURMY_SANDY':'Burmy','BURMY_TRASH':'Burmy',
+    'DEERLING_SUMMER':'Deerling','DEERLING_AUTUMN':'Deerling','DEERLING_WINTER':'Deerling',
+  };
+  return (species)=>{
+    if(!species||species==='SPECIES_NONE') return null;
+    if(OVERRIDES[species]){
+      const name=OVERRIDES[species];
+      return ALL_MON.find(x=>x.name===name)||ALL_MON.find(x=>x.name.startsWith(name.split(' ')[0]))||null;
+    }
+    const raw=species.replace('SPECIES_','');
+    for(const [key,name] of Object.entries(FAMILY_FALLBACKS)){
+      if(raw===key||raw.startsWith(key+'_')){
+        return ALL_MON.find(x=>x.name===name)||null;
+      }
+    }
+    const n=norm(raw.replace(/_/g,' '));
+    if(idx[n]) return idx[n];
+    const parts=raw.split('_');
+    for(let i=parts.length;i>0;i--){
+      const attempt=norm(parts.slice(0,i).join(' '));
+      if(idx[attempt]) return idx[attempt];
+    }
+    return null;
+  };
+}
+
+/* ── data loading ── */
+function buildEmTwins(){
+  // Same rule as the Wiki: Em maps (all labels …Em / …Em_Night) replace their FRLG twin.
+  // The twin is looked up ONLY among FRLG maps (FireRed/LeafGreen labels), never Hoenn.
+  const isEm=ls=>ls.length>0&&ls.every(e=>/Em(_|$)/.test(e.base_label||''));
+  const isFrlg=ls=>ls.length>0&&ls.every(e=>/FireRed|LeafGreen|FRLG/.test(e.base_label||''));
+  const frlgByNorm=new Map();
+  ENC_BY_MAP.forEach((ls,k)=>{ if(isFrlg(ls)) frlgByNorm.set(k.replace(/_/g,'').replace(/FRLG$/,''),k); });
+  ENC_BY_MAP.forEach((ls,k)=>{
+    if(!isEm(ls)) return;
+    const n=k.replace(/_/g,'');
+    if(!n.endsWith('EM')) return;
+    const twin=frlgByNorm.get(n.slice(0,-2));
+    if(twin) EM_TWIN.set(twin,k);
+  });
+}
+function loadData(){
+  if(DATA_READY) return DATA_READY;
+  DATA_READY=(async()=>{
+    const [rp,re,rt]=await Promise.all([fetch('pokemon.json'),fetch('wild_encounters.json'),fetch('trainer_hof.json').catch(()=>null)]);
+    const pj=await rp.json();
+    (pj.pokemon||[]).forEach(p=>ALL_MON.push({id:p.id,name:p.name,sprite:p.sprite||String(p.id).padStart(4,'0'),types:[p.type1,p.type2].filter(Boolean)}));
+    SPECIES_INDEX=buildSpeciesIndex();
+    const ej=await re.json(); const grp=ej.wild_encounter_groups[0];
+    ENC=grp.encounters;
+    (grp.fields||[]).forEach(f=>FIELDS[f.type]=f);
+    ENC.forEach(e=>{ if(!ENC_BY_MAP.has(e.map)) ENC_BY_MAP.set(e.map,[]); ENC_BY_MAP.get(e.map).push(e); });
+    buildEmTwins();
+    if(rt&&rt.ok){ try{ TRAINERS=(await rt.json()).trainers||[]; }catch(e){} }
+  })();
+  return DATA_READY;
+}
+function resolveEncMap(key){
+  const n=normKey(key); let found=null;
+  ENC_BY_MAP.forEach((_,m)=>{ if(!found && normKey(m)===n) found=m; });
+  if(found && EM_TWIN.has(found)) found=EM_TWIN.get(found);
+  return found;
+}
+
+/* ── small render helpers ── */
+function typeBadges(types){ return (types||[]).map(t=>`<span class="tb" style="background:${TYPE_COLORS[t]||'#555'}">${esc(t)}</span>`).join(''); }
+function spriteImg(file,id,alt){
+  const f=file||String(id||0).padStart(4,'0');
+  return `<img loading="lazy" src="${PKM_BASE1}${f}.png" alt="${esc(alt)}" data-f="${esc(f)}" data-id="${esc(id||0)}" onerror="spriteFallback(this)">`;
+}
+function spriteFallback(img){
+  if(!img.dataset.try){ img.dataset.try='2'; img.src=PKM_BASE2+img.dataset.f+'.png'; }
+  else { img.onerror=null; img.src=SHOWDOWN+(img.dataset.id||0)+'.gif'; }
+}
+// Regional forms: SPECIES_ZIGZAGOON_GALAR → "Galarian-Zigzagoon", SPECIES_TAUROS_PALDEA_COMBAT → "Paldean-Tauros-Combat".
+// The Wiki's own resolver does not know the suffix and falls back to the base species.
+const REGION_WORD={GALAR:'galarian',ALOLA:'alolan',HISUI:'hisuian',PALDEA:'paldean'};
+let NAME_IDX=null;
+const normName=s=>s.toLowerCase().replace(/[''\.♀♂:]/g,'').replace(/\s+/g,'_').replace(/-/g,'_').replace(/[()]/g,'');
+function regionalMon(species){
+  const m=(species||'').match(/^SPECIES_(.+?)_(GALAR|ALOLA|HISUI|PALDEA)(?:_(.+))?$/); if(!m) return null;
+  if(!NAME_IDX){ NAME_IDX=new Map(); ALL_MON.forEach(x=>{ if(!NAME_IDX.has(normName(x.name))) NAME_IDX.set(normName(x.name),x); }); }
+  const key=REGION_WORD[m[2]]+'_'+m[1].toLowerCase()+(m[3]?'_'+m[3].toLowerCase():'');
+  return NAME_IDX.get(key)||null;
+}
+function monInfo(species){
+  const mon=regionalMon(species)||(SPECIES_INDEX?SPECIES_INDEX(species):null);
+  if(mon) return {name:mon.name,types:mon.types,sprite:mon.sprite,id:mon.id};
+  return {name:(species||'').replace('SPECIES_','').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),types:[],sprite:'',id:0};
+}
+function rateColor(p){ if(p>=40) return 'rgba(76,175,80,.28)'; if(p>=20) return 'rgba(38,198,218,.24)'; if(p>=10) return 'rgba(240,198,0,.22)'; if(p>=5) return 'rgba(255,152,0,.22)'; return 'rgba(233,30,99,.20)'; }
+
+/* ── {{encounters: MAP}} ── */
+const TIME_ORDER=['Morning','Day','Evening','Night','All'];
+const TIME_LABEL={Morning:'Morgen',Day:'Tag',Evening:'Abend',Night:'Nacht',All:'Immer'};
+function timeOf(label,hasNightVariant){
+  const m=(label||'').match(/_(Morning|Day|Evening|Night)$/); if(m) return m[1];
+  return hasNightVariant?'Day':'All';
+}
+const METHOD_DEF=[
+  {key:'land_mons',title:'🌿 Gras / Land'},
+  {key:'water_mons',title:'🌊 Surfen'},
+  {key:'rock_smash_mons',title:'🪨 Felssprengung'},
+  {key:'fishing_mons',title:'🎣 Angeln',rods:[['old_rod','Alte Angel'],['good_rod','Profi-Angel'],['super_rod','Super-Angel']]},
+  {key:'hidden_mons',title:'✨ Versteckt (Lockstoff)'},
+];
+function aggregate(entries,methodKey,idxFilter){
+  const hasNight=entries.some(e=>/_Night$/.test(e.base_label||''));
+  const rates=(FIELDS[methodKey]||{}).encounter_rates||[];
+  const rows=new Map(); const times=new Set();
+  entries.forEach(e=>{
+    const blk=e[methodKey]; if(!blk||!blk.mons) return;
+    const t=timeOf(e.base_label,hasNight); times.add(t);
+    blk.mons.forEach((m,i)=>{
+      if(idxFilter&&!idxFilter.includes(i)) return;
+      if(!m.species||m.species==='SPECIES_NONE') return;
+      let r=rates[i]; if(r==null) r=0;
+      // fishing rates are per rod group → normalise to 100 inside the group
+      const rk=monInfo(m.species).name;
+      const row=rows.get(rk)||{species:m.species,min:99,max:0,r:{}};
+      row.min=Math.min(row.min,m.min_level); row.max=Math.max(row.max,m.max_level);
+      row.r[t]=(row.r[t]||0)+r; rows.set(rk,row);
+    });
+  });
+  let tl=TIME_ORDER.filter(t=>times.has(t));
+  const list=[...rows.values()];
+  // Collapse to one "Immer" column when the data does not actually vary by time of day
+  // (e.g. water_mons only stored in the Morning entry, or hidden_mons identical in all four).
+  const uniform=tl.length===1 || list.every(r=>tl.every(t=>r.r[t]!=null && r.r[t]===r.r[tl[0]]));
+  if(uniform && !(tl.length===1 && tl[0]==='All')){
+    list.forEach(r=>{ r.r={All:r.r[tl[0]]}; });
+    tl=['All'];
+  }
+  return {rows:list.sort((a,b)=>Math.max(...Object.values(b.r))-Math.max(...Object.values(a.r))),times:tl};
+}
+function encTable(agg,rodGroupNorm){
+  if(!agg.rows.length) return '<div class="empty">–</div>';
+  const th=agg.times.map(t=>`<th>${TIME_LABEL[t]}</th>`).join('');
+  const body=agg.rows.map(row=>{
+    const mi=monInfo(row.species);
+    const lv=row.min===row.max?`Lv ${row.min}`:`Lv ${row.min}–${row.max}`;
+    const cells=agg.times.map(t=>{
+      let v=row.r[t]; if(v==null) return '<td><span class="rate none">–</span></td>';
+      if(rodGroupNorm) v=Math.round(v*100/rodGroupNorm[t]);
+      return `<td><span class="rate" style="background:${rateColor(v)}">${v}%</span></td>`;
+    }).join('');
+    return `<tr><td><div class="mon">${spriteImg(mi.sprite,mi.id,mi.name)}<div class="mname">${esc(mi.name)}<small>${typeBadges(mi.types)}</small></div></div></td><td>${lv}</td>${cells}</tr>`;
+  }).join('');
+  return `<table class="enc"><thead><tr><th>Pokémon</th><th>Level</th>${th}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function renderEncounters(el,arg){
+  const key=resolveEncMap(arg);
+  if(!key){ el.innerHTML=`<div class="err">Map „${esc(arg)}“ nicht in wild_encounters.json gefunden.</div>`; return; }
+  const entries=ENC_BY_MAP.get(key);
+  const isEm=EM_TWIN.size && [...EM_TWIN.values()].includes(key);
+  let secs='', any=false;
+  METHOD_DEF.forEach(def=>{
+    if(!entries.some(e=>e[def.key]&&e[def.key].mons&&e[def.key].mons.length)) return;
+    const rate=(entries.find(e=>e[def.key])||{})[def.key];
+    const rateTxt=rate&&rate.encounter_rate?` <span class="m">· Rate ${rate.encounter_rate}</span>`:'';
+    if(def.rods){
+      const groups=(FIELDS.fishing_mons||{}).groups||{};
+      def.rods.forEach(([g,label])=>{
+        const idx=groups[g]; if(!idx) return;
+        const agg=aggregate(entries,def.key,idx);
+        if(!agg.rows.length) return;
+        const norm={}; agg.times.forEach(t=>{ norm[t]=agg.rows.reduce((s,r)=>s+(r.r[t]||0),0)||100; });
+        any=true; secs+=`<div class="sec"><h5>${def.title} – ${label}${rateTxt}</h5>${encTable(agg,norm)}</div>`;
+      });
+    } else {
+      const agg=aggregate(entries,def.key); if(!agg.rows.length) return;
+      any=true; secs+=`<div class="sec"><h5>${def.title}${rateTxt}</h5>${encTable(agg,null)}</div>`;
+    }
+  });
+  const nm=key.replace('MAP_','').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  el.innerHTML=`<div class="dh"><span class="t">Wilde Pokémon – ${esc(nm)}</span>${isEm?'<span class="badge">Emerald-Port</span>':''}</div>${any?secs:'<div class="empty">Keine wilden Begegnungen.</div>'}`;
+}
+
+/* ── {{trainers: MAP}} ── */
+function renderTrainers(el,arg){
+  const want=new Set([normKey(arg)]); const res=resolveEncMap(arg); if(res) want.add(normKey(res));
+  const list=TRAINERS.filter(t=>want.has(normKey(t.map)));
+  const nm=String(arg).replace('MAP_','').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  if(!list.length){ el.innerHTML=`<div class="dh"><span class="t">Trainer – ${esc(nm)}</span></div><div class="empty">Keine Trainer für diese Map eingetragen.</div>`; return; }
+  const teamHtml=t=>(t.team||[]).map(p=>{
+    const byName=ALL_MON.find(m=>m.name===p.species)||ALL_MON.find(m=>m.id===p.species_id)||{};
+    const types=byName.types||[];
+    const nick=p.nickname&&p.nickname!==p.species?` <span style="color:var(--gray);font-weight:400">„${esc(p.nickname)}“</span>`:'';
+    return `<div class="tm">${spriteImg(p.sprite||byName.sprite,p.species_id||byName.id,p.species)}<div><div class="nm">${esc(p.species)}${nick}</div><div class="lv">Lv ${esc(p.level)}</div><div class="ty">${typeBadges(types)}</div>${p.held_item?`<div class="it">🎒 ${esc(p.held_item)}</div>`:''}</div></div>`;
+  }).join('');
+  // Rematch stages share a numeric id with a letter suffix (2a…2e) → one card, several fights.
+  const groups=new Map();
+  list.forEach(t=>{
+    const num=String(t.id||'').match(/^\d+/);
+    const key=(num?num[0]:'')+'|'+t.name+'|'+(t.class||'');
+    if(!groups.has(key)) groups.set(key,[]); groups.get(key).push(t);
+  });
+  let body='';
+  groups.forEach(ts=>{
+    ts.sort((x,y)=>(x.match_count||1)-(y.match_count||1));
+    const t=ts[0];
+    const fights=ts.map(f=>{
+      const label=ts.length>1?`<div class="fl">${(f.match_count||1)===1?'Erstkampf':'Rematch '+(f.match_count)}${f.unlocked===false?' <span title="Wird erst später freigeschaltet">🔒</span>':''}</div>`:'';
+      return `${label}<div class="team">${teamHtml(f)}</div>`;
+    }).join('');
+    body+=`<div class="trn"><div class="th"><b>${esc(t.name)}</b><span class="cls">${esc(t.class||'')}</span><span class="fmt">${esc(t.battle_format||'')}${t.chapter?` · Kapitel ${esc(t.chapter)}`:''}${ts.length>1?` · ${ts.length} Kämpfe`:''}</span></div>${fights}</div>`;
+  });
+  el.innerHTML=`<div class="dh"><span class="t">Trainer – ${esc(nm)}</span><span class="m">${groups.size} Trainer</span></div>${body}`;
+}
+
+/* ═════════════ mini markdown ═════════════ */
+const slug=t=>t.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9äöüß]+/g,'-').replace(/^-+|-+$/g,'');
+function inline(t){
+  t=esc(t);
+  t=t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g,(m,alt,src,cap)=>`<figure><img class="wt-img" loading="lazy" src="${src}" alt="${alt}">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`);
+  t=t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,txt,url)=>`<a href="${url}"${/^https?:/.test(url)?' target="_blank" rel="noopener"':''}>${txt}</a>`);
+  t=t.replace(/`([^`]+)`/g,'<code>$1</code>');
+  t=t.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>');
+  return t;
+}
+function mdToHtml(src,ctx){
+  const lines=src.replace(/\r/g,'').split('\n'); const out=[]; let i=0;
+  const isBlockStart=l=>/^(#{1,4}\s|>|[-*]\s|\d+\.\s|---+$|\{\{|:::|\|)/.test(l);
+  while(i<lines.length){
+    let l=lines[i];
+    if(!l.trim()){ i++; continue; }
+    let m;
+    if((m=l.match(/^(#{1,4})\s+(.*)$/))){
+      const lvl=m[1].length, txt=m[2]; const id=slug(txt);
+      if(lvl===1 && ctx) ctx.title=txt;
+      if(lvl>=2 && ctx) ctx.toc.push({lvl,txt,id});
+      out.push(`<h${lvl} id="${id}">${inline(txt)}</h${lvl}>`); i++; continue;
+    }
+    if(/^---+$/.test(l.trim())){ out.push('<hr>'); i++; continue; }
+    if((m=l.match(/^\{\{\s*(\w+)\s*:\s*(.+?)\s*\}\}\s*$/))){
+      const id='blk'+(ctx?ctx.blocks.length:0);
+      if(ctx) ctx.blocks.push({id,type:m[1].toLowerCase(),arg:m[2]});
+      out.push(`<div class="dblock" id="${id}"><div class="empty">Lade Daten…</div></div>`); i++; continue;
+    }
+    if((m=l.match(/^:::\s*(spoiler|details)\s*(.*)$/i))){
+      const inner=[]; i++; let depth=1;
+      while(i<lines.length){ if(/^:::\s*(spoiler|details)/i.test(lines[i])) depth++; else if(/^:::\s*$/.test(lines[i])){ depth--; if(!depth) break; } inner.push(lines[i]); i++; }
+      i++; out.push(`<details class="spoiler"><summary>${inline(m[2]||'Spoiler')}</summary><div class="in">${mdToHtml(inner.join('\n'),ctx)}</div></details>`); continue;
+    }
+    if(l.startsWith('>')){
+      const q=[]; while(i<lines.length&&lines[i].startsWith('>')){ q.push(lines[i].replace(/^>\s?/,'')); i++; }
+      let kind='info', title='Hinweis'; const f=q[0].match(/^\[!(TIP|WARNING|INFO|NOTE)\]\s*(.*)$/i);
+      if(f){ const k=f[1].toUpperCase(); kind=k==='TIP'?'tip':k==='WARNING'?'warn':'info'; title=k==='TIP'?'Tipp':k==='WARNING'?'Achtung':'Info'; if(f[2]) title=f[2]; q.shift(); }
+      out.push(`<div class="callout ${kind}"><b class="ct">${inline(title)}</b>${mdToHtml(q.join('\n'),ctx)}</div>`); continue;
+    }
+    if(l.startsWith('|') && lines[i+1] && /^\|?\s*:?-{2,}/.test(lines[i+1])){
+      const row=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const head=row(l); i+=2; const body=[];
+      while(i<lines.length&&lines[i].startsWith('|')){ body.push(row(lines[i])); i++; }
+      out.push(`<table class="md"><thead><tr>${head.map(h=>`<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue;
+    }
+    if(/^([-*]|\d+\.)\s/.test(l)){
+      const ord=/^\d+\./.test(l); const items=[];
+      while(i<lines.length&&/^([-*]|\d+\.)\s/.test(lines[i])){ items.push(lines[i].replace(/^([-*]|\d+\.)\s+/,'')); i++; }
+      out.push(`<${ord?'ol':'ul'}>${items.map(x=>`<li>${inline(x)}</li>`).join('')}</${ord?'ol':'ul'}>`); continue;
+    }
+    const para=[l]; i++;
+    while(i<lines.length&&lines[i].trim()&&!isBlockStart(lines[i])){ para.push(lines[i]); i++; }
+    out.push(`<p>${inline(para.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+
+/* ═════════════ app ═════════════ */
+let CHAPTERS=[]; let CUR=null;
+const $=id=>document.getElementById(id);
+
+async function fillBlocks(blocks){
+  try{ await loadData(); }catch(e){ blocks.forEach(b=>{ const el=$(b.id); if(el) el.innerHTML=`<div class="err">Daten konnten nicht geladen werden (${esc(e.message)}).</div>`; }); return; }
+  blocks.forEach(b=>{
+    const el=$(b.id); if(!el) return;
+    try{
+      if(b.type==='encounters') renderEncounters(el,b.arg);
+      else if(b.type==='trainers') renderTrainers(el,b.arg);
+      else el.innerHTML=`<div class="err">Unbekannter Block „${esc(b.type)}“.</div>`;
+    }catch(e){ el.innerHTML=`<div class="err">Fehler in ${esc(b.type)}: ${esc(e.message)}</div>`; console.error(e); }
+  });
+}
+function renderNav(){
+  $('nav-list').innerHTML=CHAPTERS.map((c,i)=>`<a class="ch${CUR===c.id?' active':''}" href="#${esc(c.id)}"><small>Kapitel ${i+1}</small>${esc(c.title)}</a>`).join('');
+}
+async function openChapter(id){
+  const idx=Math.max(0,CHAPTERS.findIndex(c=>c.id===id)); const ch=CHAPTERS[idx]; if(!ch) return;
+  CUR=ch.id; renderNav(); $('nav').classList.remove('open');
+  const art=$('article'); art.innerHTML='<div id="loading">Lade Kapitel…</div>';
+  let md; try{ const r=await fetch('walkthrough/'+ch.file); if(!r.ok) throw new Error('HTTP '+r.status); md=await r.text(); }
+  catch(e){ art.innerHTML=`<div class="callout warn"><b class="ct">Kapitel nicht gefunden</b>walkthrough/${esc(ch.file)} – ${esc(e.message)}</div>`; return; }
+  const ctx={title:ch.title,toc:[],blocks:[]};
+  const html=mdToHtml(md,ctx);
+  const prev=CHAPTERS[idx-1], next=CHAPTERS[idx+1];
+  art.innerHTML=html+`<div id="pager">${prev?`<a class="prev" href="#${esc(prev.id)}"><small>← Zurück</small>${esc(prev.title)}</a>`:'<span style="flex:1"></span>'}${next?`<a class="next" href="#${esc(next.id)}"><small>Weiter →</small>${esc(next.title)}</a>`:'<span style="flex:1"></span>'}</div>`;
+  document.title=ctx.title+' – Wonniland Walkthrough';
+  $('toc').innerHTML=ctx.toc.length?`<div class="toc-title">IN DIESEM KAPITEL</div>`+ctx.toc.filter(t=>t.lvl<=3).map(t=>`<a class="h${t.lvl}" href="#${CUR}" data-id="${t.id}">${inline(t.txt)}</a>`).join(''):'';
+  $('toc').querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const t=document.getElementById(a.dataset.id); if(t) t.scrollIntoView(); }));
+  window.scrollTo(0,0);
+  fillBlocks(ctx.blocks);
+}
+async function init(){
+  try{
+    const r=await fetch('walkthrough/chapters.json'); CHAPTERS=(await r.json()).chapters||[];
+  }catch(e){ $('article').innerHTML=`<div class="callout warn"><b class="ct">chapters.json fehlt</b>${esc(e.message)}</div>`; return; }
+  const go=()=>openChapter((location.hash||'').slice(1)||CHAPTERS[0].id);
+  window.addEventListener('hashchange',go); $('menu-btn').addEventListener('click',()=>$('nav').classList.toggle('open'));
+  go(); loadData().catch(()=>{});
+}
+init();
+</script>
+</body>
+</html>
