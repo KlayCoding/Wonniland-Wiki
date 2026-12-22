@@ -1,13 +1,13 @@
-# Demo: Kanto-Maps
+# Demo: Kanto Maps
 
-Hier steht absichtlich der **alte FRLG-Name** (`MAP_ROUTE1`, `MAP_MT_MOON_1F`). Die Seite zeigt automatisch die portierte Em-Version – mit dem Badge „Emerald-Port“.
+This page intentionally uses the **old FRLG names** (`MAP_ROUTE1`, `MAP_MT_MOON_1F`). The page automatically shows the ported Em version, marked with the "Emerald port" badge.
 
 {{encounters: MAP_ROUTE1}}
 
 {{encounters: MAP_MT_MOON_1F}}
 
-## Hoenn-Maps mit gleichem Namen bleiben unberührt
+## Hoenn maps with the same name stay untouched
 
-`MAP_VICTORY_ROAD_1F` ist die Hoenn-Variante und wird nicht ersetzt:
+`MAP_VICTORY_ROAD_1F` is the Hoenn version and is not replaced:
 
 {{encounters: MAP_VICTORY_ROAD_1F}}

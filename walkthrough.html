@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -104,14 +104,14 @@ table.enc .mon img{width:40px;height:40px;object-fit:contain;image-rendering:pix
 </head>
 <body>
 <div id="topbar">
-  <button id="menu-btn" aria-label="Kapitel">☰</button>
+  <button id="menu-btn" aria-label="Chapters">☰</button>
   <h1>WONNILAND WALKTHROUGH</h1>
   <span class="sp"></span>
   <a class="back" href="index.html">← Wiki</a>
 </div>
 <div id="layout">
-  <nav id="nav"><div class="nav-title">KAPITEL</div><div id="nav-list"></div></nav>
-  <main id="article"><div id="loading">Lade Walkthrough…</div></main>
+  <nav id="nav"><div class="nav-title">CHAPTERS</div><div id="nav-list"></div></nav>
+  <main id="article"><div id="loading">Loading walkthrough…</div></main>
   <aside id="toc"></aside>
 </div>
 
@@ -265,17 +265,17 @@ function rateColor(p){ if(p>=40) return 'rgba(76,175,80,.28)'; if(p>=20) return 
 
 /* ── {{encounters: MAP}} ── */
 const TIME_ORDER=['Morning','Day','Evening','Night','All'];
-const TIME_LABEL={Morning:'Morgen',Day:'Tag',Evening:'Abend',Night:'Nacht',All:'Immer'};
+const TIME_LABEL={Morning:'Morning',Day:'Day',Evening:'Evening',Night:'Night',All:'Always'};
 function timeOf(label,hasNightVariant){
   const m=(label||'').match(/_(Morning|Day|Evening|Night)$/); if(m) return m[1];
   return hasNightVariant?'Day':'All';
 }
 const METHOD_DEF=[
-  {key:'land_mons',title:'🌿 Gras / Land'},
-  {key:'water_mons',title:'🌊 Surfen'},
-  {key:'rock_smash_mons',title:'🪨 Felssprengung'},
-  {key:'fishing_mons',title:'🎣 Angeln',rods:[['old_rod','Alte Angel'],['good_rod','Profi-Angel'],['super_rod','Super-Angel']]},
-  {key:'hidden_mons',title:'✨ Versteckt (Lockstoff)'},
+  {key:'land_mons',title:'🌿 Grass / Land'},
+  {key:'water_mons',title:'🌊 Surfing'},
+  {key:'rock_smash_mons',title:'🪨 Rock Smash'},
+  {key:'fishing_mons',title:'🎣 Fishing',rods:[['old_rod','Old Rod'],['good_rod','Good Rod'],['super_rod','Super Rod']]},
+  {key:'hidden_mons',title:'✨ Hidden (Lure)'},
 ];
 function aggregate(entries,methodKey,idxFilter){
   const hasNight=entries.some(e=>/_Night$/.test(e.base_label||''));
@@ -297,7 +297,7 @@ function aggregate(entries,methodKey,idxFilter){
   });
   let tl=TIME_ORDER.filter(t=>times.has(t));
   const list=[...rows.values()];
-  // Collapse to one "Immer" column when the data does not actually vary by time of day
+  // Collapse to one "Always" column when the data does not actually vary by time of day
   // (e.g. water_mons only stored in the Morning entry, or hidden_mons identical in all four).
   const uniform=tl.length===1 || list.every(r=>tl.every(t=>r.r[t]!=null && r.r[t]===r.r[tl[0]]));
   if(uniform && !(tl.length===1 && tl[0]==='All')){
@@ -323,7 +323,7 @@ function encTable(agg,rodGroupNorm){
 }
 function renderEncounters(el,arg){
   const key=resolveEncMap(arg);
-  if(!key){ el.innerHTML=`<div class="err">Map „${esc(arg)}“ nicht in wild_encounters.json gefunden.</div>`; return; }
+  if(!key){ el.innerHTML=`<div class="err">Map "${esc(arg)}" not found in wild_encounters.json.</div>`; return; }
   const entries=ENC_BY_MAP.get(key);
   const isEm=EM_TWIN.size && [...EM_TWIN.values()].includes(key);
   let secs='', any=false;
@@ -346,7 +346,7 @@ function renderEncounters(el,arg){
     }
   });
   const nm=key.replace('MAP_','').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-  el.innerHTML=`<div class="dh"><span class="t">Wilde Pokémon – ${esc(nm)}</span>${isEm?'<span class="badge">Emerald-Port</span>':''}</div>${any?secs:'<div class="empty">Keine wilden Begegnungen.</div>'}`;
+  el.innerHTML=`<div class="dh"><span class="t">Wild Pokémon – ${esc(nm)}</span>${isEm?'<span class="badge">Emerald port</span>':''}</div>${any?secs:'<div class="empty">No wild encounters.</div>'}`;
 }
 
 /* ── {{trainers: MAP}} ── */
@@ -354,11 +354,11 @@ function renderTrainers(el,arg){
   const want=new Set([normKey(arg)]); const res=resolveEncMap(arg); if(res) want.add(normKey(res));
   const list=TRAINERS.filter(t=>want.has(normKey(t.map)));
   const nm=String(arg).replace('MAP_','').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-  if(!list.length){ el.innerHTML=`<div class="dh"><span class="t">Trainer – ${esc(nm)}</span></div><div class="empty">Keine Trainer für diese Map eingetragen.</div>`; return; }
+  if(!list.length){ el.innerHTML=`<div class="dh"><span class="t">Trainers – ${esc(nm)}</span></div><div class="empty">No trainers entered for this map.</div>`; return; }
   const teamHtml=t=>(t.team||[]).map(p=>{
     const byName=ALL_MON.find(m=>m.name===p.species)||ALL_MON.find(m=>m.id===p.species_id)||{};
     const types=byName.types||[];
-    const nick=p.nickname&&p.nickname!==p.species?` <span style="color:var(--gray);font-weight:400">„${esc(p.nickname)}“</span>`:'';
+    const nick=p.nickname&&p.nickname!==p.species?` <span style="color:var(--gray);font-weight:400">"${esc(p.nickname)}"</span>`:'';
     return `<div class="tm">${spriteImg(p.sprite||byName.sprite,p.species_id||byName.id,p.species)}<div><div class="nm">${esc(p.species)}${nick}</div><div class="lv">Lv ${esc(p.level)}</div><div class="ty">${typeBadges(types)}</div>${p.held_item?`<div class="it">🎒 ${esc(p.held_item)}</div>`:''}</div></div>`;
   }).join('');
   // Rematch stages share a numeric id with a letter suffix (2a…2e) → one card, several fights.
@@ -373,16 +373,16 @@ function renderTrainers(el,arg){
     ts.sort((x,y)=>(x.match_count||1)-(y.match_count||1));
     const t=ts[0];
     const fights=ts.map(f=>{
-      const label=ts.length>1?`<div class="fl">${(f.match_count||1)===1?'Erstkampf':'Rematch '+(f.match_count)}${f.unlocked===false?' <span title="Wird erst später freigeschaltet">🔒</span>':''}</div>`:'';
+      const label=ts.length>1?`<div class="fl">${(f.match_count||1)===1?'First battle':'Rematch '+(f.match_count)}${f.unlocked===false?' <span title="Unlocked later">🔒</span>':''}</div>`:'';
       return `${label}<div class="team">${teamHtml(f)}</div>`;
     }).join('');
-    body+=`<div class="trn"><div class="th"><b>${esc(t.name)}</b><span class="cls">${esc(t.class||'')}</span><span class="fmt">${esc(t.battle_format||'')}${t.chapter?` · Kapitel ${esc(t.chapter)}`:''}${ts.length>1?` · ${ts.length} Kämpfe`:''}</span></div>${fights}</div>`;
+    body+=`<div class="trn"><div class="th"><b>${esc(t.name)}</b><span class="cls">${esc(t.class||'')}</span><span class="fmt">${esc(t.battle_format||'')}${t.chapter?` · Chapter ${esc(t.chapter)}`:''}${ts.length>1?` · ${ts.length} battles`:''}</span></div>${fights}</div>`;
   });
-  el.innerHTML=`<div class="dh"><span class="t">Trainer – ${esc(nm)}</span><span class="m">${groups.size} Trainer</span></div>${body}`;
+  el.innerHTML=`<div class="dh"><span class="t">Trainers – ${esc(nm)}</span><span class="m">${groups.size} trainers</span></div>${body}`;
 }
 
 /* ═════════════ mini markdown ═════════════ */
-const slug=t=>t.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9äöüß]+/g,'-').replace(/^-+|-+$/g,'');
+const slug=t=>t.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function inline(t){
   t=esc(t);
   t=t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g,(m,alt,src,cap)=>`<figure><img class="wt-img" loading="lazy" src="${src}" alt="${alt}">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`);
@@ -408,7 +408,7 @@ function mdToHtml(src,ctx){
     if((m=l.match(/^\{\{\s*(\w+)\s*:\s*(.+?)\s*\}\}\s*$/))){
       const id='blk'+(ctx?ctx.blocks.length:0);
       if(ctx) ctx.blocks.push({id,type:m[1].toLowerCase(),arg:m[2]});
-      out.push(`<div class="dblock" id="${id}"><div class="empty">Lade Daten…</div></div>`); i++; continue;
+      out.push(`<div class="dblock" id="${id}"><div class="empty">Loading data…</div></div>`); i++; continue;
     }
     if((m=l.match(/^:::\s*(spoiler|details)\s*(.*)$/i))){
       const inner=[]; i++; let depth=1;
@@ -417,8 +417,8 @@ function mdToHtml(src,ctx){
     }
     if(l.startsWith('>')){
       const q=[]; while(i<lines.length&&lines[i].startsWith('>')){ q.push(lines[i].replace(/^>\s?/,'')); i++; }
-      let kind='info', title='Hinweis'; const f=q[0].match(/^\[!(TIP|WARNING|INFO|NOTE)\]\s*(.*)$/i);
-      if(f){ const k=f[1].toUpperCase(); kind=k==='TIP'?'tip':k==='WARNING'?'warn':'info'; title=k==='TIP'?'Tipp':k==='WARNING'?'Achtung':'Info'; if(f[2]) title=f[2]; q.shift(); }
+      let kind='info', title='Note'; const f=q[0].match(/^\[!(TIP|WARNING|INFO|NOTE)\]\s*(.*)$/i);
+      if(f){ const k=f[1].toUpperCase(); kind=k==='TIP'?'tip':k==='WARNING'?'warn':'info'; title=k==='TIP'?'Tip':k==='WARNING'?'Warning':'Info'; if(f[2]) title=f[2]; q.shift(); }
       out.push(`<div class="callout ${kind}"><b class="ct">${inline(title)}</b>${mdToHtml(q.join('\n'),ctx)}</div>`); continue;
     }
     if(l.startsWith('|') && lines[i+1] && /^\|?\s*:?-{2,}/.test(lines[i+1])){
@@ -444,31 +444,31 @@ let CHAPTERS=[]; let CUR=null;
 const $=id=>document.getElementById(id);
 
 async function fillBlocks(blocks){
-  try{ await loadData(); }catch(e){ blocks.forEach(b=>{ const el=$(b.id); if(el) el.innerHTML=`<div class="err">Daten konnten nicht geladen werden (${esc(e.message)}).</div>`; }); return; }
+  try{ await loadData(); }catch(e){ blocks.forEach(b=>{ const el=$(b.id); if(el) el.innerHTML=`<div class="err">Data could not be loaded (${esc(e.message)}).</div>`; }); return; }
   blocks.forEach(b=>{
     const el=$(b.id); if(!el) return;
     try{
       if(b.type==='encounters') renderEncounters(el,b.arg);
       else if(b.type==='trainers') renderTrainers(el,b.arg);
-      else el.innerHTML=`<div class="err">Unbekannter Block „${esc(b.type)}“.</div>`;
-    }catch(e){ el.innerHTML=`<div class="err">Fehler in ${esc(b.type)}: ${esc(e.message)}</div>`; console.error(e); }
+      else el.innerHTML=`<div class="err">Unknown block "${esc(b.type)}".</div>`;
+    }catch(e){ el.innerHTML=`<div class="err">Error in ${esc(b.type)}: ${esc(e.message)}</div>`; console.error(e); }
   });
 }
 function renderNav(){
-  $('nav-list').innerHTML=CHAPTERS.map((c,i)=>`<a class="ch${CUR===c.id?' active':''}" href="#${esc(c.id)}"><small>Kapitel ${i+1}</small>${esc(c.title)}</a>`).join('');
+  $('nav-list').innerHTML=CHAPTERS.map((c,i)=>`<a class="ch${CUR===c.id?' active':''}" href="#${esc(c.id)}"><small>Chapter ${i+1}</small>${esc(c.title)}</a>`).join('');
 }
 async function openChapter(id){
   const idx=Math.max(0,CHAPTERS.findIndex(c=>c.id===id)); const ch=CHAPTERS[idx]; if(!ch) return;
   CUR=ch.id; renderNav(); $('nav').classList.remove('open');
-  const art=$('article'); art.innerHTML='<div id="loading">Lade Kapitel…</div>';
+  const art=$('article'); art.innerHTML='<div id="loading">Loading chapter…</div>';
   let md; try{ const r=await fetch('walkthrough/'+ch.file); if(!r.ok) throw new Error('HTTP '+r.status); md=await r.text(); }
-  catch(e){ art.innerHTML=`<div class="callout warn"><b class="ct">Kapitel nicht gefunden</b>walkthrough/${esc(ch.file)} – ${esc(e.message)}</div>`; return; }
+  catch(e){ art.innerHTML=`<div class="callout warn"><b class="ct">Chapter not found</b>walkthrough/${esc(ch.file)} – ${esc(e.message)}</div>`; return; }
   const ctx={title:ch.title,toc:[],blocks:[]};
   const html=mdToHtml(md,ctx);
   const prev=CHAPTERS[idx-1], next=CHAPTERS[idx+1];
-  art.innerHTML=html+`<div id="pager">${prev?`<a class="prev" href="#${esc(prev.id)}"><small>← Zurück</small>${esc(prev.title)}</a>`:'<span style="flex:1"></span>'}${next?`<a class="next" href="#${esc(next.id)}"><small>Weiter →</small>${esc(next.title)}</a>`:'<span style="flex:1"></span>'}</div>`;
+  art.innerHTML=html+`<div id="pager">${prev?`<a class="prev" href="#${esc(prev.id)}"><small>← Previous</small>${esc(prev.title)}</a>`:'<span style="flex:1"></span>'}${next?`<a class="next" href="#${esc(next.id)}"><small>Next →</small>${esc(next.title)}</a>`:'<span style="flex:1"></span>'}</div>`;
   document.title=ctx.title+' – Wonniland Walkthrough';
-  $('toc').innerHTML=ctx.toc.length?`<div class="toc-title">IN DIESEM KAPITEL</div>`+ctx.toc.filter(t=>t.lvl<=3).map(t=>`<a class="h${t.lvl}" href="#${CUR}" data-id="${t.id}">${inline(t.txt)}</a>`).join(''):'';
+  $('toc').innerHTML=ctx.toc.length?`<div class="toc-title">IN THIS CHAPTER</div>`+ctx.toc.filter(t=>t.lvl<=3).map(t=>`<a class="h${t.lvl}" href="#${CUR}" data-id="${t.id}">${inline(t.txt)}</a>`).join(''):'';
   $('toc').querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const t=document.getElementById(a.dataset.id); if(t) t.scrollIntoView(); }));
   window.scrollTo(0,0);
   fillBlocks(ctx.blocks);
@@ -476,7 +476,7 @@ async function openChapter(id){
 async function init(){
   try{
     const r=await fetch('walkthrough/chapters.json'); CHAPTERS=(await r.json()).chapters||[];
-  }catch(e){ $('article').innerHTML=`<div class="callout warn"><b class="ct">chapters.json fehlt</b>${esc(e.message)}</div>`; return; }
+  }catch(e){ $('article').innerHTML=`<div class="callout warn"><b class="ct">chapters.json missing</b>${esc(e.message)}</div>`; return; }
   const go=()=>openChapter((location.hash||'').slice(1)||CHAPTERS[0].id);
   window.addEventListener('hashchange',go); $('menu-btn').addEventListener('click',()=>$('nav').classList.toggle('open'));
   go(); loadData().catch(()=>{});
