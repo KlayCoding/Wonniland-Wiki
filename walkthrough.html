@@ -441,6 +441,7 @@ function mdToHtml(src,ctx){
 
 /* ═════════════ app ═════════════ */
 let CHAPTERS=[]; let CUR=null;
+let BASE='walkthrough/';   // folder with chapters.json and the .md files (falls back to '' if everything was uploaded flat)
 const $=id=>document.getElementById(id);
 
 async function fillBlocks(blocks){
@@ -461,8 +462,8 @@ async function openChapter(id){
   const idx=Math.max(0,CHAPTERS.findIndex(c=>c.id===id)); const ch=CHAPTERS[idx]; if(!ch) return;
   CUR=ch.id; renderNav(); $('nav').classList.remove('open');
   const art=$('article'); art.innerHTML='<div id="loading">Loading chapter…</div>';
-  let md; try{ const r=await fetch('walkthrough/'+ch.file); if(!r.ok) throw new Error('HTTP '+r.status); md=await r.text(); }
-  catch(e){ art.innerHTML=`<div class="callout warn"><b class="ct">Chapter not found</b>walkthrough/${esc(ch.file)} – ${esc(e.message)}</div>`; return; }
+  let md; try{ const r=await fetch(BASE+ch.file); if(!r.ok) throw new Error('HTTP '+r.status); md=await r.text(); }
+  catch(e){ art.innerHTML=`<div class="callout warn"><b class="ct">Chapter not found</b>${esc(BASE+ch.file)} – ${esc(e.message)}</div>`; return; }
   const ctx={title:ch.title,toc:[],blocks:[]};
   const html=mdToHtml(md,ctx);
   const prev=CHAPTERS[idx-1], next=CHAPTERS[idx+1];
@@ -474,9 +475,20 @@ async function openChapter(id){
   fillBlocks(ctx.blocks);
 }
 async function init(){
-  try{
-    const r=await fetch('walkthrough/chapters.json'); CHAPTERS=(await r.json()).chapters||[];
-  }catch(e){ $('article').innerHTML=`<div class="callout warn"><b class="ct">chapters.json missing</b>${esc(e.message)}</div>`; return; }
+  // Look for chapters.json in walkthrough/ first, then next to this page. A hosting 404 returns
+  // an HTML page, so check the status and the content type instead of blindly parsing JSON.
+  const tried=[];
+  for(const base of ['walkthrough/','']){
+    try{
+      const r=await fetch(base+'chapters.json');
+      if(!r.ok){ tried.push(base+'chapters.json (HTTP '+r.status+')'); continue; }
+      const j=await r.json(); CHAPTERS=j.chapters||[]; BASE=base; break;
+    }catch(e){ tried.push(base+'chapters.json ('+e.message+')'); }
+  }
+  if(!CHAPTERS.length){
+    $('article').innerHTML=`<div class="callout warn"><b class="ct">chapters.json not found</b>Looked for:<ul>${tried.map(t=>`<li><code>${esc(t)}</code></li>`).join('')}</ul>Expected layout next to <code>walkthrough.html</code>: a folder named <code>walkthrough</code> containing <code>chapters.json</code> and the <code>.md</code> chapter files. Folder and file names are case-sensitive on GitHub Pages.</div>`;
+    return;
+  }
   const go=()=>openChapter((location.hash||'').slice(1)||CHAPTERS[0].id);
   window.addEventListener('hashchange',go); $('menu-btn').addEventListener('click',()=>$('nav').classList.toggle('open'));
   go(); loadData().catch(()=>{});
